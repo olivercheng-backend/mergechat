@@ -23,13 +23,15 @@ from mergechat.index.store import IndexStore
 log = logging.getLogger("mergechat")
 
 SERVER_NAME = "mergechat"
-SERVER_VERSION = "0.2.0"
+SERVER_VERSION = "0.3.0"
 SUPPORTED_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 INSTRUCTIONS = (
     "用户在 Claude Code 和 Codex 两边的全部历史会话都在这里，可以搜索和阅读。"
     "用户说“之前聊过”“去看下 Codex（或 Claude）里关于 xxx 的聊天”“接着那次讨论”时："
-    "先用 search_sessions（按内容）或 list_sessions（按时间、项目）找到会话，再用 read_session 读原文，"
-    "读完再接着讨论或评判。结果里出现你当前正在进行的这次对话时，跳过它。"
+    "先用 search_sessions（按内容）或 list_sessions（按时间、项目）找到会话，"
+    "再用 pull_thread 拉出那段讨论（逐轮讨论、思考、结论、改过的文件、状态、待办线索），读完再接着讨论或评判；"
+    "上下文不够再用 read_session 翻页。要对比 Claude 和 Codex 各自怎么讨论同一件事、哪边思路更好，用 compare_views。"
+    "结果里出现你当前正在进行的这次对话时，跳过它。"
 )
 
 # JSON-RPC 错误码
