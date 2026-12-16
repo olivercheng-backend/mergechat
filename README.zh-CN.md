@@ -89,7 +89,7 @@ Codex 认为加上重试就能解决超时。你担心同一笔订单会被处�
 
 在作者的一次本机测试中，Claude Code 和 Codex 共积累了 **435 个主会话、5,104 轮对话**。首次全量建索引约 **70 秒**，单次关键词搜索约 **0.01 秒**。
 
-这是本地检索耗时。助手阅读材料和生成回答还需要额外时间。实测规模和环境说明见[设计提纲](docs/00_提纲.md)。
+这是本地检索耗时。助手阅读材料和生成回答还需要额外时间。实测规模和环境说明见[设计文档](docs/design.zh-CN.md)。
 
 ## 历史记录放在哪里
 
@@ -284,7 +284,7 @@ Codex  ~/.codex/thread_history_*.sqlite ─────┤
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-设计文档见 [docs/00_提纲.md](docs/00_提纲.md)。
+设计文档见 [docs/design.zh-CN.md](docs/design.zh-CN.md)。
 
 ## 支持 mergechat
 

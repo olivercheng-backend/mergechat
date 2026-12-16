@@ -89,7 +89,7 @@ An error message, a function name or a few keywords are enough to start. To see 
 
 In one test on the author's machine, Claude Code and Codex had accumulated **435 main sessions and 5,104 turns**. The first full index build took about **70 seconds**, and a single keyword search about **0.01 seconds**.
 
-These are local search times only; the agent still needs time to read the material and write its answer. For the measured scale and environment, see the [design notes](docs/00_提纲.md) (in Chinese).
+These are local search times only; the agent still needs time to read the material and write its answer. For the measured scale and environment, see the [design document](docs/design.zh-CN.md) (in Chinese).
 
 ## Where does your history go?
 
@@ -286,7 +286,7 @@ Codex  ~/.codex/thread_history_*.sqlite ─────┤
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-Design notes (in Chinese): [docs/00_提纲.md](docs/00_提纲.md).
+Design document (in Chinese): [docs/design.zh-CN.md](docs/design.zh-CN.md).
 
 ## Support mergechat
 
