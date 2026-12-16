@@ -1,6 +1,6 @@
 # mergechat
 
-**两个 AI 编程助手，一份共享的项目记忆。** · *Two AI agents. One shared memory.*
+**两个 AI 编程助手，一份共享的项目记忆。** · *Two AI agents. One shared memory.* · [English](README.md)
 
 ![Python 3.14+](https://img.shields.io/badge/Python-3.14%2B-3776AB) ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-7451B9) ![零第三方运行依赖](https://img.shields.io/badge/runtime%20dependencies-0-147D69) [![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-48566A)](LICENSE)
 
