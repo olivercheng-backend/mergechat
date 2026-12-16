@@ -7,8 +7,8 @@ from mergechat.sources import claude, codex
 
 
 def iter_claude() -> Iterator[Session]:
-    for path, kind, parent in claude.discover():
-        yield claude.parse_file(path, kind=kind, parent_id=parent)
+    for path, kind, parent, sid in claude.discover():
+        yield claude.parse_file(path, kind=kind, parent_id=parent, session_id=sid)
 
 
 def iter_codex() -> Iterator[Session]:

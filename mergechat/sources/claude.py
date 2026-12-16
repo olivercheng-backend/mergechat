@@ -72,7 +72,7 @@ def _tool_result_text(content) -> str:
     return "\n".join(parts)
 
 
-def parse_file(path: str | Path, kind: str = "main", parent_id: str = "") -> Session:
+def parse_file(path: str | Path, kind: str = "main", parent_id: str = "", session_id: str = "") -> Session:
     path = Path(path)
     cleaner = Cleaner()
     b = _Builder(cleaner)
@@ -106,10 +106,7 @@ def parse_file(path: str | Path, kind: str = "main", parent_id: str = "") -> Ses
                 cwds[rec["cwd"]] += 1
             if rec.get("gitBranch") and not session.git_branch:
                 session.git_branch = rec["gitBranch"]
-            if kind == "subagent" and rec.get("sessionId"):
-                session.session_id = path.stem   # 子代理文件里 sessionId 是主会话的，id 用文件名
-            elif rec.get("sessionId"):
-                session.session_id = rec["sessionId"]
+            # 会话 id 以文件名为准：子代理文件里的 sessionId 是主会话的，同名文件还要加后缀（见 discover）
 
             msg = rec.get("message") or {}
             if rtype == "assistant":
@@ -123,6 +120,7 @@ def parse_file(path: str | Path, kind: str = "main", parent_id: str = "") -> Ses
                     b.cur.message_ids.append(rec["uuid"])
 
     b.finish()
+    session.session_id = session_id or path.stem
     session.turns = b.turns
     session.cwd = cwds.most_common(1)[0][0] if cwds else ""
     session.project = normalize_project(session.cwd)
@@ -215,15 +213,24 @@ def _on_user(b: _Builder, rec: dict, msg: dict, ts: str, stats: Counter) -> None
         stats["user_messages"] += 1
 
 
-def discover(projects_dir: Path | None = None) -> list[tuple[Path, str, str]]:
-    """列出全部会话文件：(路径, 类型, 父会话 id)。"""
+def discover(projects_dir: Path | None = None) -> list[tuple[Path, str, str, str]]:
+    """列出全部会话文件：(路径, 类型, 父会话 id, 会话 id)。
+
+    会话中途换了工作目录时，Claude Code 会在另一个项目目录下写一个同名文件。同名文件里修改时间最早的
+    保留原 id，其余的加上“@项目目录名”，两份都进索引（重复的消息在建索引时去重）。
+    """
     root = projects_dir or config.CLAUDE_PROJECTS
-    out: list[tuple[Path, str, str]] = []
+    out: list[tuple[Path, str, str, str]] = []
     if not root.exists():
         return out
+    mains: dict[str, list[Path]] = {}
     for proj in sorted(p for p in root.iterdir() if p.is_dir()):
         for f in sorted(proj.glob("*.jsonl")):
-            out.append((f, "main", ""))
+            mains.setdefault(f.stem, []).append(f)
         for f in sorted(proj.glob("*/subagents/*.jsonl")):
-            out.append((f, "subagent", f.parent.parent.name))
+            out.append((f, "subagent", f.parent.parent.name, f.stem))
+    for stem, files in mains.items():
+        files.sort(key=lambda p: (p.stat().st_mtime_ns, str(p)))
+        for i, f in enumerate(files):
+            out.append((f, "main", "", stem if i == 0 else f"{stem}@{f.parent.name}"))
     return out

@@ -61,6 +61,14 @@ def test_discover_subagents(tmp_path):
     (proj / SID / "subagents").mkdir(parents=True)
     (proj / f"{SID}.jsonl").write_text("", encoding="utf-8")
     (proj / SID / "subagents" / "agent-abc.jsonl").write_text("", encoding="utf-8")
+    # 同一个会话中途换了目录，另一个项目目录下有同名文件
+    other = tmp_path / "F--Other"
+    other.mkdir()
+    import os
+    (other / f"{SID}.jsonl").write_text("", encoding="utf-8")
+    os.utime(other / f"{SID}.jsonl", (2_000_000_000, 2_000_000_000))
     found = claude.discover(tmp_path)
-    assert [(p.name, k, parent) for p, k, parent in found] == [
-        (f"{SID}.jsonl", "main", ""), ("agent-abc.jsonl", "subagent", SID)]
+    assert sorted((p.parent.name, k, parent, sid) for p, k, parent, sid in found) == sorted([
+        ("F--Demo", "main", "", SID),
+        ("F--Other", "main", "", f"{SID}@F--Other"),
+        ("subagents", "subagent", SID, "agent-abc")])
