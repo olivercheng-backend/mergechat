@@ -1,0 +1,14 @@
+[project]
+name = "mergeclaudeandcodex"
+version = "0.1.0"
+description = "Claude Code 和 Codex 会话互通：两边历史会话的检索、阅读和接续（MCP 服务，包名 mergechat）"
+requires-python = ">=3.14"
+# M1 解析层只用标准库；M2 再加 mcp、sentence-transformers、jieba、uvicorn
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
