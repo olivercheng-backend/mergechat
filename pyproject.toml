@@ -1,9 +1,24 @@
 [project]
-name = "mergeclaudeandcodex"
-version = "0.1.0"
-description = "Claude Code 和 Codex 会话互通：两边历史会话的检索、阅读和接续（MCP 服务，包名 mergechat）"
+name = "mergechat"
+version = "0.3.0"
+description = "Search, read and continue your Claude Code & Codex sessions from either side (MCP server, stdlib only)"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Oliver Cheng" }]
 requires-python = ">=3.14"
-# M1 解析层只用标准库；M2 再加 mcp、sentence-transformers、jieba、uvicorn
+keywords = ["mcp", "mcp-server", "claude-code", "codex", "chat-history", "search"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development",
+    "Topic :: Utilities",
+]
+# 运行时只用标准库；语义检索（M2b）需要时再加依赖
 dependencies = []
 
 [project.optional-dependencies]
