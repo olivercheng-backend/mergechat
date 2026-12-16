@@ -2,7 +2,7 @@
 
 **Two AI agents. One shared memory.** · [简体中文](README.zh-CN.md)
 
-![Python 3.14+](https://img.shields.io/badge/Python-3.14%2B-3776AB) ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-7451B9) ![Zero runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-147D69) [![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-48566A)](LICENSE)
+![Python 3.14+](https://img.shields.io/badge/Python-3.14%2B-3776AB) ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-7451B9) ![Zero runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-147D69) [![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-48566A)](LICENSE) [![olivercheng-backend/mergechat MCP server](https://glama.ai/mcp/servers/olivercheng-backend/mergechat/badges/score.svg)](https://glama.ai/mcp/servers/olivercheng-backend/mergechat)
 
 [Quick start](#quick-start) · [Use cases](#try-saying-this) · [Tools](#tools) · [Privacy](#where-does-your-history-go) · [Roadmap](#roadmap)
 

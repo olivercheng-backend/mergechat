@@ -2,7 +2,7 @@
 
 **两个 AI 编程助手，一份共享的项目记忆。** · *Two AI agents. One shared memory.* · [English](README.md)
 
-![Python 3.14+](https://img.shields.io/badge/Python-3.14%2B-3776AB) ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-7451B9) ![零第三方运行依赖](https://img.shields.io/badge/runtime%20dependencies-0-147D69) [![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-48566A)](LICENSE)
+![Python 3.14+](https://img.shields.io/badge/Python-3.14%2B-3776AB) ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20HTTP-7451B9) ![零第三方运行依赖](https://img.shields.io/badge/runtime%20dependencies-0-147D69) [![GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-48566A)](LICENSE) [![olivercheng-backend/mergechat MCP server](https://glama.ai/mcp/servers/olivercheng-backend/mergechat/badges/score.svg)](https://glama.ai/mcp/servers/olivercheng-backend/mergechat)
 
 [快速开始](#快速开始) · [使用场景](#试试这几句话) · [工具一览](#工具一览) · [隐私](#历史记录放在哪里) · [路线图](#路线图)
 
